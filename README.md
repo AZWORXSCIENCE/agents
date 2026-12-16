@@ -14,3 +14,5 @@ This repository holds a place in the [organization registry](https://github.com/
 3. Record owner approval in the central decision log and update the registry before starting implementation.
 
 See [contribution guidance](CONTRIBUTING.md) and [agent instructions](AGENTS.md).
+
+[Governance V2.1](https://github.com/AZWORXSCIENCE/science/blob/main/decisions/0002-governance-v2.1.md) · [Multi-license policy](https://github.com/AZWORXSCIENCE/science/blob/main/LICENSING.md). Reserved status remains unchanged; no blanket license grant.
