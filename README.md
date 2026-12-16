@@ -2,3 +2,15 @@
 
 # agents
 Sistem agen penelitian AI
+
+**Reserved · Research & Infrastructure** — Scoped AI-assisted research workflows.
+
+This repository holds a place in the [organization registry](https://github.com/AZWORXSCIENCE/science/blob/main/registry/repositories.json). No implementation, dataset or reviewed release is available here.
+
+## Before activation
+
+1. Document the use case, prerequisites and scope under the [master blueprint](https://github.com/AZWORXSCIENCE/science/blob/main/MASTER_BLUEPRINT.md).
+2. Identify a reviewer, sources, reuse rights and reproducible checks under the [scientific standard](https://github.com/AZWORXSCIENCE/science/blob/main/standards/SCIENTIFIC_STANDARD.md).
+3. Record owner approval in the central decision log and update the registry before starting implementation.
+
+See [contribution guidance](CONTRIBUTING.md) and [agent instructions](AGENTS.md).
