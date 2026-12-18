@@ -1,0 +1,285 @@
+{
+  "source_pin": {
+    "repository": "mathematics",
+    "revision": "1111111111111111111111111111111111111111",
+    "path": "CONCEPT_DEPENDENCIES.json",
+    "git_blob_sha": "b5dd31a963672cf873d14fa70cfeed4c3448bdb9"
+  },
+  "source_manifest": {
+    "nodes": [
+      {
+        "id": "math.test.root"
+      },
+      {
+        "id": "math.test.middle",
+        "prerequisites": [
+          "math.test.root"
+        ]
+      },
+      {
+        "id": "math.test.leaf",
+        "prerequisites": [
+          "math.test.middle"
+        ]
+      }
+    ]
+  },
+  "snapshot": {
+    "contract_id": "knowledge-graph.snapshot.v0.1",
+    "schema_version": "0.1.0",
+    "snapshot_id": "kg-snapshot.mission10",
+    "edge_direction": "prerequisite_to_dependent",
+    "canonicalization_policy": "azworx-kg-json-canon-v0.1",
+    "governance": {
+      "status": "RESEARCH_ONLY",
+      "validation_level": "L0",
+      "license": "NOASSERTION",
+      "scientific_review": "PENDING",
+      "rights_review": "DEFERRED",
+      "limitations": [
+        "Structural prerequisite metadata only; not independent scientific review."
+      ]
+    },
+    "source_refs": [
+      {
+        "source_ref_id": "src:mathematics:1111111111111111111111111111111111111111:CONCEPT_DEPENDENCIES.json",
+        "repository": "mathematics",
+        "revision": "1111111111111111111111111111111111111111",
+        "path": "CONCEPT_DEPENDENCIES.json",
+        "git_blob_sha": "b5dd31a963672cf873d14fa70cfeed4c3448bdb9",
+        "raw_sha256": "da37a83f0042500f43e9e0beae3a4b81f5680cd4ac8a19dddfac2a2ba5959039",
+        "manifest_variant": "nodes"
+      }
+    ],
+    "nodes": [
+      {
+        "concept_id": "math.test.leaf",
+        "owning_repository": "mathematics",
+        "owning_source_ref": "src:mathematics:1111111111111111111111111111111111111111:CONCEPT_DEPENDENCIES.json"
+      },
+      {
+        "concept_id": "math.test.middle",
+        "owning_repository": "mathematics",
+        "owning_source_ref": "src:mathematics:1111111111111111111111111111111111111111:CONCEPT_DEPENDENCIES.json"
+      },
+      {
+        "concept_id": "math.test.root",
+        "owning_repository": "mathematics",
+        "owning_source_ref": "src:mathematics:1111111111111111111111111111111111111111:CONCEPT_DEPENDENCIES.json"
+      }
+    ],
+    "edges": [
+      {
+        "prerequisite_id": "math.test.middle",
+        "dependent_id": "math.test.leaf",
+        "declaration_refs": [
+          {
+            "source_ref_id": "src:mathematics:1111111111111111111111111111111111111111:CONCEPT_DEPENDENCIES.json",
+            "declaration_kind": "owned_node_prerequisites"
+          }
+        ]
+      },
+      {
+        "prerequisite_id": "math.test.root",
+        "dependent_id": "math.test.middle",
+        "declaration_refs": [
+          {
+            "source_ref_id": "src:mathematics:1111111111111111111111111111111111111111:CONCEPT_DEPENDENCIES.json",
+            "declaration_kind": "owned_node_prerequisites"
+          }
+        ]
+      }
+    ],
+    "topological_order": [
+      "math.test.root",
+      "math.test.middle",
+      "math.test.leaf"
+    ],
+    "snapshot_sha256": "1909ec96f5296c24a2fd03c649838174f55384962c305dbc288786c89f4b6c9a"
+  },
+  "queries": [
+    {
+      "arguments": {
+        "concept_id": "math.test.root",
+        "max_depth": 4,
+        "max_results": 32
+      },
+      "spec": {
+        "contract_id": "knowledge-graph.query-spec.v0.1",
+        "schema_version": "0.1.0",
+        "snapshot_sha256": "1909ec96f5296c24a2fd03c649838174f55384962c305dbc288786c89f4b6c9a",
+        "operation": "prerequisites",
+        "concept_id": "math.test.root",
+        "max_depth": 4,
+        "max_results": 32
+      },
+      "result": {
+        "contract_id": "knowledge-graph.query-result.v0.1",
+        "schema_version": "0.1.0",
+        "snapshot_sha256": "1909ec96f5296c24a2fd03c649838174f55384962c305dbc288786c89f4b6c9a",
+        "query_digest": "35727bd3ce565aeceae870d7c11849c563fb707cc27a10edb34c3649db1da0ee",
+        "operation": "prerequisites",
+        "status": "OK_EMPTY",
+        "ordered_concept_ids": [],
+        "edges": [],
+        "provenance": {
+          "snapshot_id": "kg-snapshot.mission10",
+          "edge_direction": "prerequisite_to_dependent",
+          "validation_level": "L0",
+          "license": "NOASSERTION",
+          "source_refs": [],
+          "node_ownership": []
+        },
+        "truncated": false,
+        "diagnostics": {
+          "truncation_reason": "NONE",
+          "max_depth_applied": 4,
+          "max_results_applied": 32,
+          "nodes_visited": 1,
+          "total_unbounded_matches": 0,
+          "errors": []
+        }
+      }
+    },
+    {
+      "arguments": {
+        "concept_id": "math.test.leaf",
+        "max_depth": 4,
+        "max_results": 32
+      },
+      "spec": {
+        "contract_id": "knowledge-graph.query-spec.v0.1",
+        "schema_version": "0.1.0",
+        "snapshot_sha256": "1909ec96f5296c24a2fd03c649838174f55384962c305dbc288786c89f4b6c9a",
+        "operation": "prerequisites",
+        "concept_id": "math.test.leaf",
+        "max_depth": 4,
+        "max_results": 32
+      },
+      "result": {
+        "contract_id": "knowledge-graph.query-result.v0.1",
+        "schema_version": "0.1.0",
+        "snapshot_sha256": "1909ec96f5296c24a2fd03c649838174f55384962c305dbc288786c89f4b6c9a",
+        "query_digest": "14177929caa78e7d2eae7e372e290a24cae13ae69e7f7981d3ceddde54ae4000",
+        "operation": "prerequisites",
+        "status": "OK",
+        "ordered_concept_ids": [
+          "math.test.middle",
+          "math.test.root"
+        ],
+        "edges": [
+          {
+            "prerequisite_id": "math.test.middle",
+            "dependent_id": "math.test.leaf",
+            "declaration_refs": [
+              {
+                "source_ref_id": "src:mathematics:1111111111111111111111111111111111111111:CONCEPT_DEPENDENCIES.json",
+                "declaration_kind": "owned_node_prerequisites"
+              }
+            ]
+          },
+          {
+            "prerequisite_id": "math.test.root",
+            "dependent_id": "math.test.middle",
+            "declaration_refs": [
+              {
+                "source_ref_id": "src:mathematics:1111111111111111111111111111111111111111:CONCEPT_DEPENDENCIES.json",
+                "declaration_kind": "owned_node_prerequisites"
+              }
+            ]
+          }
+        ],
+        "provenance": {
+          "snapshot_id": "kg-snapshot.mission10",
+          "edge_direction": "prerequisite_to_dependent",
+          "validation_level": "L0",
+          "license": "NOASSERTION",
+          "source_refs": [
+            {
+              "source_ref_id": "src:mathematics:1111111111111111111111111111111111111111:CONCEPT_DEPENDENCIES.json",
+              "repository": "mathematics",
+              "revision": "1111111111111111111111111111111111111111",
+              "path": "CONCEPT_DEPENDENCIES.json",
+              "git_blob_sha": "b5dd31a963672cf873d14fa70cfeed4c3448bdb9"
+            }
+          ],
+          "node_ownership": [
+            {
+              "concept_id": "math.test.leaf",
+              "owning_repository": "mathematics",
+              "owning_source_ref": "src:mathematics:1111111111111111111111111111111111111111:CONCEPT_DEPENDENCIES.json"
+            },
+            {
+              "concept_id": "math.test.middle",
+              "owning_repository": "mathematics",
+              "owning_source_ref": "src:mathematics:1111111111111111111111111111111111111111:CONCEPT_DEPENDENCIES.json"
+            },
+            {
+              "concept_id": "math.test.root",
+              "owning_repository": "mathematics",
+              "owning_source_ref": "src:mathematics:1111111111111111111111111111111111111111:CONCEPT_DEPENDENCIES.json"
+            }
+          ]
+        },
+        "truncated": false,
+        "diagnostics": {
+          "truncation_reason": "NONE",
+          "max_depth_applied": 4,
+          "max_results_applied": 32,
+          "nodes_visited": 3,
+          "total_unbounded_matches": 2,
+          "errors": []
+        }
+      }
+    },
+    {
+      "arguments": {
+        "concept_id": "math.test.unknown",
+        "max_depth": 4,
+        "max_results": 32
+      },
+      "spec": {
+        "contract_id": "knowledge-graph.query-spec.v0.1",
+        "schema_version": "0.1.0",
+        "snapshot_sha256": "1909ec96f5296c24a2fd03c649838174f55384962c305dbc288786c89f4b6c9a",
+        "operation": "prerequisites",
+        "concept_id": "math.test.unknown",
+        "max_depth": 4,
+        "max_results": 32
+      },
+      "result": {
+        "contract_id": "knowledge-graph.query-result.v0.1",
+        "schema_version": "0.1.0",
+        "snapshot_sha256": "1909ec96f5296c24a2fd03c649838174f55384962c305dbc288786c89f4b6c9a",
+        "query_digest": "24caf6c94b0f6c7d43f5fea5944ec161599baf860553e300d78763eed9db0050",
+        "operation": "prerequisites",
+        "status": "UNKNOWN_CONCEPT",
+        "ordered_concept_ids": [],
+        "edges": [],
+        "provenance": {
+          "snapshot_id": "kg-snapshot.mission10",
+          "edge_direction": "prerequisite_to_dependent",
+          "validation_level": "L0",
+          "license": "NOASSERTION",
+          "source_refs": [],
+          "node_ownership": []
+        },
+        "truncated": false,
+        "diagnostics": {
+          "truncation_reason": "NONE",
+          "max_depth_applied": 4,
+          "max_results_applied": 32,
+          "nodes_visited": 0,
+          "total_unbounded_matches": null,
+          "errors": [
+            {
+              "code": "CONCEPT_NOT_FOUND",
+              "message": "Unknown concept identifier",
+              "field_path": "concept_id"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

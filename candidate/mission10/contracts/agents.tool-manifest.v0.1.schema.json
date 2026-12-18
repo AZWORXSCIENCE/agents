@@ -1,0 +1,235 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://azworxscience.invalid/proposals/agents.tool-manifest.v0.1.schema.json",
+  "title": "PROPOSED AZWORXSCIENCE Tool Manifest v0.1 (Research Only)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_id",
+    "schema_version",
+    "tool_id",
+    "tool_version",
+    "action",
+    "execution_mode",
+    "argument_contract",
+    "result_contract",
+    "permission",
+    "resource_ceilings",
+    "approval_policy",
+    "manifest_digest"
+  ],
+  "properties": {
+    "contract_id": {
+      "type": "string",
+      "const": "agents.tool-manifest.v0.1"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "0.1.0"
+    },
+    "tool_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]*(\\.[a-z][a-z0-9_-]*)+$"
+    },
+    "tool_version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "action": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{2,63}$"
+    },
+    "execution_mode": {
+      "type": "string",
+      "const": "synthetic_fake"
+    },
+    "argument_contract": {
+      "type": "object",
+      "required": [
+        "type",
+        "additionalProperties",
+        "required",
+        "properties"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "object"
+        },
+        "additionalProperties": {
+          "type": "boolean",
+          "const": false
+        },
+        "required": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "properties": {
+          "type": "object"
+        }
+      }
+    },
+    "result_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contract_id",
+        "schema_version"
+      ],
+      "properties": {
+        "contract_id": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 128
+        },
+        "schema_version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        }
+      }
+    },
+    "permission": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "category",
+        "read_only",
+        "allows_network",
+        "allows_filesystem_write",
+        "allows_subprocess",
+        "allows_credentials"
+      ],
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": [
+            "read_only_synthetic",
+            "approval_gated_synthetic"
+          ]
+        },
+        "read_only": {
+          "type": "boolean",
+          "const": true
+        },
+        "allows_network": {
+          "type": "boolean",
+          "const": false
+        },
+        "allows_filesystem_write": {
+          "type": "boolean",
+          "const": false
+        },
+        "allows_subprocess": {
+          "type": "boolean",
+          "const": false
+        },
+        "allows_credentials": {
+          "type": "boolean",
+          "const": false
+        }
+      }
+    },
+    "resource_ceilings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_execution_ms",
+        "max_input_bytes",
+        "max_output_bytes",
+        "max_memory_mib"
+      ],
+      "properties": {
+        "max_execution_ms": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 30000
+        },
+        "max_input_bytes": {
+          "type": "integer",
+          "minimum": 64,
+          "maximum": 1048576
+        },
+        "max_output_bytes": {
+          "type": "integer",
+          "minimum": 256,
+          "maximum": 8388608
+        },
+        "max_memory_mib": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 512
+        }
+      }
+    },
+    "approval_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requires_external_approval",
+        "approval_scope"
+      ],
+      "properties": {
+        "requires_external_approval": {
+          "type": "boolean"
+        },
+        "approval_scope": {
+          "type": "string",
+          "enum": [
+            "none",
+            "exact_plan_and_step"
+          ]
+        },
+        "max_approval_ttl_seconds": {
+          "type": "integer",
+          "minimum": 60,
+          "maximum": 86400
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "requires_external_approval": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "max_approval_ttl_seconds"
+            ],
+            "properties": {
+              "approval_scope": {
+                "const": "exact_plan_and_step"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "requires_external_approval": {
+                "const": false
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "approval_scope": {
+                "const": "none"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "manifest_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}
