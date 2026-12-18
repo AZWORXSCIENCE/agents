@@ -1,0 +1,499 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://azworxscience.invalid/proposals/agents.run-record.v0.1.schema.json",
+  "title": "PROPOSED AZWORXSCIENCE Agent Run Record v0.1 (Research Only)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_id",
+    "schema_version",
+    "run_id",
+    "plan_digest",
+    "tool_manifest_digest",
+    "status",
+    "external_approval",
+    "events",
+    "source_refs",
+    "artifact_refs",
+    "resource_usage",
+    "cancellation_outcome",
+    "deadline_outcome",
+    "diagnostics",
+    "reproducible_content_digest",
+    "record_digest"
+  ],
+  "properties": {
+    "contract_id": {
+      "type": "string",
+      "const": "agents.run-record.v0.1"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "0.1.0"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^run\\.[a-z0-9-]+(\\.[a-z0-9-]+){1,4}$"
+    },
+    "plan_digest": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "tool_manifest_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "COMPLETED",
+        "REJECTED_SCHEMA",
+        "REJECTED_POLICY",
+        "REJECTED_APPROVAL",
+        "CANCELLED",
+        "DEADLINE_EXCEEDED",
+        "FAILED_TOOL",
+        "FAILED_INTEGRITY"
+      ]
+    },
+    "external_approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required",
+        "status",
+        "approval_records"
+      ],
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "NOT_REQUIRED",
+            "APPROVED",
+            "MISSING",
+            "EXPIRED",
+            "INVALIDATED",
+            "REJECTED_SELF_APPROVAL",
+            "DENIED_BY_REVIEWER"
+          ]
+        },
+        "approval_records": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "approval_id",
+              "issuer_id",
+              "issuer_channel",
+              "plan_digest",
+              "step_id",
+              "tool_id",
+              "tool_version",
+              "action",
+              "approved_resource_bounds",
+              "issued_at_utc",
+              "expires_at_utc",
+              "decision",
+              "evidence_kind",
+              "evidence_digest"
+            ],
+            "properties": {
+              "approval_id": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 128
+              },
+              "issuer_id": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 128
+              },
+              "issuer_channel": {
+                "type": "string",
+                "enum": [
+                  "external_human_operator_fixture"
+                ]
+              },
+              "plan_digest": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "step_id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_-]{2,63}$"
+              },
+              "tool_id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_-]*(\\.[a-z][a-z0-9_-]*)+$"
+              },
+              "tool_version": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+              },
+              "action": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{2,63}$"
+              },
+              "approved_resource_bounds": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "max_total_input_bytes",
+                  "max_total_output_bytes",
+                  "max_memory_mib",
+                  "max_retries_per_step"
+                ],
+                "properties": {
+                  "max_total_input_bytes": {
+                    "type": "integer",
+                    "minimum": 256,
+                    "maximum": 1048576
+                  },
+                  "max_total_output_bytes": {
+                    "type": "integer",
+                    "minimum": 1024,
+                    "maximum": 8388608
+                  },
+                  "max_memory_mib": {
+                    "type": "integer",
+                    "minimum": 16,
+                    "maximum": 512
+                  },
+                  "max_retries_per_step": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2
+                  }
+                }
+              },
+              "issued_at_utc": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+              },
+              "expires_at_utc": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+              },
+              "decision": {
+                "type": "string",
+                "enum": [
+                  "APPROVE",
+                  "DENY"
+                ]
+              },
+              "evidence_kind": {
+                "type": "string",
+                "const": "synthetic_unauthenticated_test_fixture"
+              },
+              "evidence_digest": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            }
+          }
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "event_id",
+          "sequence_number",
+          "step_id",
+          "event_type",
+          "typed_outcome",
+          "source_refs",
+          "artifact_refs",
+          "diagnostics"
+        ],
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "pattern": "^evt-[0-9]{4,}$"
+          },
+          "sequence_number": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "step_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "event_type": {
+            "type": "string",
+            "enum": [
+              "OBJECTIVE_RECEIVED",
+              "PLAN_PROPOSED",
+              "PLAN_VALIDATED",
+              "POLICY_EVALUATED",
+              "APPROVAL_VERIFIED",
+              "APPROVAL_REJECTED",
+              "TOOL_STEP_STARTED",
+              "TOOL_STEP_COMPLETED",
+              "TOOL_STEP_FAILED",
+              "TOOL_STEP_NOT_RUN",
+              "WORKFLOW_CANCELLED",
+              "DEADLINE_EXCEEDED",
+              "INTEGRITY_VIOLATION",
+              "EVIDENCE_SUMMARIZED",
+              "WORKFLOW_TERMINATED"
+            ]
+          },
+          "typed_outcome": {
+            "type": "object",
+            "required": [
+              "status",
+              "error_code"
+            ],
+            "properties": {
+              "status": {
+                "type": "string",
+                "minLength": 1
+              },
+              "error_code": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "source_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/source_ref"
+            }
+          },
+          "artifact_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/artifact_ref"
+            }
+          },
+          "diagnostics": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "stage",
+              "reproducible_note"
+            ],
+            "properties": {
+              "stage": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reproducible_note": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              }
+            }
+          }
+        }
+      }
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source_ref"
+      }
+    },
+    "artifact_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/artifact_ref"
+      }
+    },
+    "resource_usage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "steps_executed",
+        "total_input_bytes",
+        "total_output_bytes",
+        "elapsed_ms",
+        "peak_memory_mib"
+      ],
+      "properties": {
+        "steps_executed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total_input_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total_output_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "elapsed_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "peak_memory_mib": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "cancellation_outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cancelled",
+        "reason",
+        "completed_steps_before_cancel"
+      ],
+      "properties": {
+        "cancelled": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "completed_steps_before_cancel": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "deadline_outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "exceeded",
+        "deadline_utc",
+        "observed_clock_utc"
+      ],
+      "properties": {
+        "exceeded": {
+          "type": "boolean"
+        },
+        "deadline_utc": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "observed_clock_utc": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        }
+      }
+    },
+    "diagnostics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scientific_validation_level",
+        "license",
+        "scientific_conclusion_claimed",
+        "warnings"
+      ],
+      "properties": {
+        "scientific_validation_level": {
+          "type": "string",
+          "const": "L0"
+        },
+        "license": {
+          "type": "string",
+          "const": "NOASSERTION"
+        },
+        "scientific_conclusion_claimed": {
+          "type": "boolean",
+          "const": false
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "reproducible_content_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "record_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "$defs": {
+    "source_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "revision",
+        "path",
+        "git_blob_sha"
+      ],
+      "properties": {
+        "repository": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "git_blob_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        }
+      }
+    },
+    "artifact_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "artifact_id",
+        "sha256"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "artifact_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,461 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://azworxscience.invalid/proposals/knowledge-graph.query-result.v0.1.schema.json",
+  "title": "PROPOSED AZWORXSCIENCE Knowledge Graph Query Result v0.1 (Non-Production)",
+  "description": "Proposed deterministic query result contract distinguishing OK, OK_EMPTY, OK_TRUNCATED, UNKNOWN_CONCEPT, and fail-closed error states.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_id",
+    "schema_version",
+    "snapshot_sha256",
+    "query_digest",
+    "operation",
+    "status",
+    "ordered_concept_ids",
+    "edges",
+    "provenance",
+    "truncated",
+    "diagnostics"
+  ],
+  "properties": {
+    "contract_id": {
+      "const": "knowledge-graph.query-result.v0.1"
+    },
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "snapshot_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "query_digest": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "operation": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "get_node",
+        "prerequisites",
+        "dependents",
+        "learning_order",
+        null
+      ]
+    },
+    "status": {
+      "enum": [
+        "OK",
+        "OK_EMPTY",
+        "OK_TRUNCATED",
+        "UNKNOWN_CONCEPT",
+        "INVALID_INPUT",
+        "INVALID_SNAPSHOT",
+        "UNSUPPORTED_SCHEMA",
+        "INTERNAL_VALIDATION_ERROR"
+      ]
+    },
+    "ordered_concept_ids": {
+      "type": "array",
+      "maxItems": 1000,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*){2,}$"
+      }
+    },
+    "edges": {
+      "type": "array",
+      "maxItems": 10000,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "prerequisite_id",
+          "dependent_id",
+          "declaration_refs"
+        ],
+        "properties": {
+          "prerequisite_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*){2,}$"
+          },
+          "dependent_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*){2,}$"
+          },
+          "declaration_refs": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 64,
+            "uniqueItems": true,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "source_ref_id",
+                "declaration_kind"
+              ],
+              "properties": {
+                "source_ref_id": {
+                  "type": "string",
+                  "pattern": "^src:[a-z][a-z0-9-]*:[0-9a-f]{40}:(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*$"
+                },
+                "declaration_kind": {
+                  "enum": [
+                    "owned_node_prerequisites",
+                    "external_node_prerequisites",
+                    "explicit_edges",
+                    "explicit_directed_edges",
+                    "owned_node_enables",
+                    "external_node_required_by"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "snapshot_id",
+        "edge_direction",
+        "validation_level",
+        "license",
+        "source_refs",
+        "node_ownership"
+      ],
+      "properties": {
+        "snapshot_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^kg-snapshot\\.[a-z0-9][a-z0-9._-]{2,127}$"
+        },
+        "edge_direction": {
+          "const": "prerequisite_to_dependent"
+        },
+        "validation_level": {
+          "enum": [
+            "L0",
+            "L1",
+            "L2",
+            "L3",
+            "L4"
+          ]
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_refs": {
+          "type": "array",
+          "maxItems": 128,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "source_ref_id",
+              "repository",
+              "revision",
+              "path",
+              "git_blob_sha"
+            ],
+            "properties": {
+              "source_ref_id": {
+                "type": "string",
+                "pattern": "^src:[a-z][a-z0-9-]*:[0-9a-f]{40}:(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*$"
+              },
+              "repository": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "revision": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "path": {
+                "type": "string",
+                "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*$",
+                "maxLength": 256
+              },
+              "git_blob_sha": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              }
+            }
+          }
+        },
+        "node_ownership": {
+          "type": "array",
+          "maxItems": 1000,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "concept_id",
+              "owning_repository",
+              "owning_source_ref"
+            ],
+            "properties": {
+              "concept_id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*){2,}$"
+              },
+              "owning_repository": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "owning_source_ref": {
+                "type": "string",
+                "pattern": "^src:[a-z][a-z0-9-]*:[0-9a-f]{40}:(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*$"
+              }
+            }
+          }
+        }
+      }
+    },
+    "truncated": {
+      "type": "boolean"
+    },
+    "diagnostics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "truncation_reason",
+        "max_depth_applied",
+        "max_results_applied",
+        "nodes_visited",
+        "total_unbounded_matches",
+        "errors"
+      ],
+      "properties": {
+        "truncation_reason": {
+          "enum": [
+            "NONE",
+            "MAX_DEPTH_REACHED",
+            "MAX_RESULTS_REACHED",
+            "BOTH_LIMITS_REACHED"
+          ]
+        },
+        "max_depth_applied": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 64
+        },
+        "max_results_applied": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "nodes_visited": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total_unbounded_matches": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "errors": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "code",
+              "message",
+              "field_path"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]{2,63}$"
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "field_path": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 200
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "const": "OK"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "truncated": {
+            "const": false
+          },
+          "ordered_concept_ids": {
+            "minItems": 1
+          },
+          "diagnostics": {
+            "properties": {
+              "truncation_reason": {
+                "const": "NONE"
+              },
+              "errors": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "const": "OK_EMPTY"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "truncated": {
+            "const": false
+          },
+          "ordered_concept_ids": {
+            "maxItems": 0
+          },
+          "edges": {
+            "maxItems": 0
+          },
+          "diagnostics": {
+            "properties": {
+              "truncation_reason": {
+                "const": "NONE"
+              },
+              "errors": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "const": "OK_TRUNCATED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "truncated": {
+            "const": true
+          },
+          "diagnostics": {
+            "properties": {
+              "truncation_reason": {
+                "enum": [
+                  "MAX_DEPTH_REACHED",
+                  "MAX_RESULTS_REACHED",
+                  "BOTH_LIMITS_REACHED"
+                ]
+              },
+              "errors": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "UNKNOWN_CONCEPT",
+              "INVALID_INPUT",
+              "INVALID_SNAPSHOT",
+              "UNSUPPORTED_SCHEMA",
+              "INTERNAL_VALIDATION_ERROR"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "truncated": {
+            "const": false
+          },
+          "ordered_concept_ids": {
+            "maxItems": 0
+          },
+          "edges": {
+            "maxItems": 0
+          },
+          "diagnostics": {
+            "properties": {
+              "truncation_reason": {
+                "const": "NONE"
+              },
+              "errors": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "mission": 10,
+  "lane": "agents",
+  "archive_sha256": "25b4b05e6d091a7447048d3e131f4c1cdd467c54a12e16fd3c97f945f7a8f87f",
+  "files": {
+    "MANIFEST.json": "f1b35459584cc7b053179c8250018992662287e037ac3edbac6981f94bfa777f",
+    "ACCEPTANCE_CASES.json": "b28e42038df5f23fd7b389d48f8ba708a72c84571bb66e70cad79cc2f4cedc71",
+    "IMPLEMENTATION_HANDOFF.md": "093a9649014d698150748c7e30eba1594ae61e5f47a0cefbe2bd45ae465cc51f",
+    "CONTRACT_PROPOSAL.json": "74f91a283b53f31d99b897c23bb694617725ec8a0e70cf89b035965d21b09f80",
+    "REUSE_MATRIX.json": "ee1ed3f195ac8195cdb84fc591549de63f8ba879b017683889297576a910f7ab",
+    "RISK_REGISTER.md": "cfa31b05469be6d39ab28d35abbb6dca8bf5bbc5cd020d263c35eb78dbf97f87",
+    "SOURCE_REGISTRY.json": "c60ab065ebfa950001b457234d11cea5fde1e3ae564180aee1a0760be82aee4c",
+    "RESEARCH_REPORT.md": "06020558915a6b2bc24bc2f024c9c569e4d557625bed292a1bdf9e7b9ede3741",
+    "REFERENCES.bib": "57056842a8b5db36c53348c9d86714dde9c30c6d88698b0f9be06199e1accb45"
+  },
+  "source_keys_unique_and_bibtex_parity": 70,
+  "verified_manifest_pins": 16,
+  "verified_reuse_anchor_pins": 14,
+  "original_acceptance_status": "NOT_RUN",
+  "external_scientific_review": "PENDING",
+  "rights_review": "DEFERRED",
+  "license": "NOASSERTION"
+}

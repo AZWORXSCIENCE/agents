@@ -1,0 +1,174 @@
+[
+  {
+    "contract_id": "agents.tool-manifest.v0.1",
+    "schema_version": "0.1.0",
+    "tool_id": "kg.query_prerequisites",
+    "tool_version": "0.1.0",
+    "action": "read_graph_prerequisites",
+    "execution_mode": "synthetic_fake",
+    "argument_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "concept_id",
+        "max_depth",
+        "max_results"
+      ],
+      "properties": {
+        "concept_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*){2,}$"
+        },
+        "max_depth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "max_results": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 96
+        }
+      }
+    },
+    "result_contract": {
+      "contract_id": "knowledge-graph.query-result.v0.1",
+      "schema_version": "0.1.0"
+    },
+    "permission": {
+      "category": "read_only_synthetic",
+      "read_only": true,
+      "allows_network": false,
+      "allows_filesystem_write": false,
+      "allows_subprocess": false,
+      "allows_credentials": false
+    },
+    "resource_ceilings": {
+      "max_execution_ms": 500,
+      "max_input_bytes": 4096,
+      "max_output_bytes": 65536,
+      "max_memory_mib": 64
+    },
+    "approval_policy": {
+      "requires_external_approval": false,
+      "approval_scope": "none"
+    },
+    "manifest_digest": "464f0c99cb9fcbcd5a3110294f32c6ababcca6c70a89e48df1ec14a67acd15d6"
+  },
+  {
+    "contract_id": "agents.tool-manifest.v0.1",
+    "schema_version": "0.1.0",
+    "tool_id": "artifacts.read_result_record",
+    "tool_version": "0.1.0",
+    "action": "read_synthetic_result_record",
+    "execution_mode": "synthetic_fake",
+    "argument_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lane",
+        "artifact_id",
+        "expected_sha256"
+      ],
+      "properties": {
+        "lane": {
+          "type": "string",
+          "enum": [
+            "simulation",
+            "datasets",
+            "research",
+            "validation",
+            "benchmarks"
+          ]
+        },
+        "artifact_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "expected_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "result_contract": {
+      "contract_id": "agents.synthetic-artifact-envelope.v0.1",
+      "schema_version": "0.1.0"
+    },
+    "permission": {
+      "category": "read_only_synthetic",
+      "read_only": true,
+      "allows_network": false,
+      "allows_filesystem_write": false,
+      "allows_subprocess": false,
+      "allows_credentials": false
+    },
+    "resource_ceilings": {
+      "max_execution_ms": 500,
+      "max_input_bytes": 4096,
+      "max_output_bytes": 131072,
+      "max_memory_mib": 64
+    },
+    "approval_policy": {
+      "requires_external_approval": false,
+      "approval_scope": "none"
+    },
+    "manifest_digest": "520a8d67f95ecbe3a48b3918417105511c77028b579226b53d75cd0bc238465a"
+  },
+  {
+    "contract_id": "agents.tool-manifest.v0.1",
+    "schema_version": "0.1.0",
+    "tool_id": "research.prepare_review_dossier",
+    "tool_version": "0.1.0",
+    "action": "assemble_synthetic_review_dossier",
+    "execution_mode": "synthetic_fake",
+    "argument_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dossier_id",
+        "concept_ids"
+      ],
+      "properties": {
+        "dossier_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9._-]{3,64}$"
+        },
+        "concept_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*){2,}$"
+          }
+        }
+      }
+    },
+    "result_contract": {
+      "contract_id": "agents.synthetic-dossier.v0.1",
+      "schema_version": "0.1.0"
+    },
+    "permission": {
+      "category": "approval_gated_synthetic",
+      "read_only": true,
+      "allows_network": false,
+      "allows_filesystem_write": false,
+      "allows_subprocess": false,
+      "allows_credentials": false
+    },
+    "resource_ceilings": {
+      "max_execution_ms": 1000,
+      "max_input_bytes": 8192,
+      "max_output_bytes": 131072,
+      "max_memory_mib": 64
+    },
+    "approval_policy": {
+      "requires_external_approval": true,
+      "approval_scope": "exact_plan_and_step",
+      "max_approval_ttl_seconds": 3600
+    },
+    "manifest_digest": "c5e351d85d50979dc56c3fcb77ee4d2abaac6778d56f8c91dea30f56b2c6e6bd"
+  }
+]

@@ -1,0 +1,265 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://azworxscience.invalid/proposals/knowledge-graph.snapshot.v0.1.schema.json",
+  "title": "PROPOSED AZWORXSCIENCE Knowledge Graph Snapshot v0.1 (Non-Production)",
+  "description": "Proposed deterministic, read-only prerequisite DAG snapshot contract for Mission 10 Knowledge Graph research handoff. Status: PROPOSED, validation_level: L0, license: NOASSERTION.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_id",
+    "schema_version",
+    "snapshot_id",
+    "edge_direction",
+    "canonicalization_policy",
+    "governance",
+    "source_refs",
+    "nodes",
+    "edges",
+    "topological_order",
+    "snapshot_sha256"
+  ],
+  "properties": {
+    "contract_id": {
+      "const": "knowledge-graph.snapshot.v0.1"
+    },
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "snapshot_id": {
+      "type": "string",
+      "pattern": "^kg-snapshot\\.[a-z0-9][a-z0-9._-]{2,127}$"
+    },
+    "edge_direction": {
+      "const": "prerequisite_to_dependent"
+    },
+    "canonicalization_policy": {
+      "const": "azworx-kg-json-canon-v0.1"
+    },
+    "governance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "validation_level",
+        "license",
+        "scientific_review",
+        "rights_review",
+        "limitations"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "PROPOSED",
+            "RESEARCH_ONLY"
+          ]
+        },
+        "validation_level": {
+          "enum": [
+            "L0",
+            "L1",
+            "L2",
+            "L3",
+            "L4"
+          ]
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scientific_review": {
+          "enum": [
+            "PENDING",
+            "REVIEWED"
+          ]
+        },
+        "rights_review": {
+          "enum": [
+            "DEFERRED",
+            "CLEARED"
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "items": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 500
+          }
+        }
+      }
+    },
+    "source_refs": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 128,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/source_ref"
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10000,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/node"
+      }
+    },
+    "edges": {
+      "type": "array",
+      "maxItems": 100000,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/edge"
+      }
+    },
+    "topological_order": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10000,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*){2,}$"
+      }
+    },
+    "snapshot_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "$defs": {
+    "source_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_ref_id",
+        "repository",
+        "revision",
+        "path",
+        "git_blob_sha",
+        "raw_sha256"
+      ],
+      "properties": {
+        "source_ref_id": {
+          "type": "string",
+          "pattern": "^src:[a-z][a-z0-9-]*:[0-9a-f]{40}:(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*$"
+        },
+        "repository": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*$",
+          "maxLength": 256
+        },
+        "git_blob_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "raw_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "manifest_variant": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      }
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "concept_id",
+        "owning_repository",
+        "owning_source_ref"
+      ],
+      "properties": {
+        "concept_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*){2,}$"
+        },
+        "owning_repository": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "owning_source_ref": {
+          "type": "string",
+          "pattern": "^src:[a-z][a-z0-9-]*:[0-9a-f]{40}:(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*$"
+        },
+        "concept_version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        }
+      }
+    },
+    "declaration_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_ref_id",
+        "declaration_kind"
+      ],
+      "properties": {
+        "source_ref_id": {
+          "type": "string",
+          "pattern": "^src:[a-z][a-z0-9-]*:[0-9a-f]{40}:(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*$"
+        },
+        "declaration_kind": {
+          "enum": [
+            "owned_node_prerequisites",
+            "external_node_prerequisites",
+            "explicit_edges",
+            "explicit_directed_edges",
+            "owned_node_enables",
+            "external_node_required_by"
+          ]
+        }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "prerequisite_id",
+        "dependent_id",
+        "declaration_refs"
+      ],
+      "properties": {
+        "prerequisite_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*){2,}$"
+        },
+        "dependent_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*){2,}$"
+        },
+        "declaration_refs": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/declaration_ref"
+          }
+        }
+      }
+    }
+  }
+}

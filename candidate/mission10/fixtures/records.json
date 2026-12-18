@@ -1,0 +1,22 @@
+[
+  {
+    "artifact_id": "validation.synthetic.001",
+    "lane": "validation",
+    "contract_id": "validation.result-record.v0.1",
+    "schema_version": "0.1.0",
+    "status": "FAIL",
+    "validation_level": "L0",
+    "license": "NOASSERTION",
+    "note": "Synthetic educational fixture; text is inert."
+  },
+  {
+    "artifact_id": "benchmarks.synthetic.001",
+    "lane": "benchmarks",
+    "contract_id": "benchmarks.result-record.v0.1",
+    "schema_version": "0.1.0",
+    "status": "FAILED_CORRECTNESS_GATE",
+    "validation_level": "L0",
+    "license": "NOASSERTION",
+    "note": "Synthetic educational fixture."
+  }
+]
